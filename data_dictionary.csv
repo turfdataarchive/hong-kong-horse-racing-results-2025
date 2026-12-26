@@ -1,0 +1,98 @@
+file,column,type,can_be_blank,description
+results_2025.csv,race_id,string,no,Primary key of one race. Join to runners.race_id.
+results_2025.csv,country_code,string,no,"Two-letter jurisdiction code of the venue, not the horse's origin."
+results_2025.csv,season,string,no,Text label for this release. YYYY or YYYY-YYYY for a season spanning two calendar years.
+results_2025.csv,race_date,datetime,no,"Local race date in YYYY-MM-DD form, without a time zone conversion."
+results_2025.csv,track_id,string,no,Persistent venue identifier.
+results_2025.csv,track_name,string,no,Venue name for display.
+results_2025.csv,race_day_id,string,no,Identifier of one track on one local date. Includes both cards if there are two at the same track that day. Count distinct values for track-days.
+results_2025.csv,race_number,integer,no,Published race number at the meeting. Never use it as a primary key.
+results_2025.csv,race_name,string,yes,Published race title. The same title can appear on different dates. Use race_id to join.
+results_2025.csv,race_class,string,yes,Class or grade exactly as recorded locally. No cross-country equivalence is assumed.
+results_2025.csv,race_discipline,string,no,Discipline. Always flat in this dataset.
+results_2025.csv,distance_metres,integer,no,Published distance in metres.
+results_2025.csv,distance_group_metres,integer,no,"Distance rounded to the nearest 50 metres, halfway up. 1607, 1608 and 1609 all group to 1600. 1625 groups to 1650. Use distance_metres for the published distance."
+results_2025.csv,surface,string,no,"turf, dirt, all_weather or synthetic. Hong Kong AWT is labelled all_weather."
+results_2025.csv,track_condition,string,yes,Original local condition label. No global ranking or regrouping.
+results_2025.csv,starter_count,integer,no,Actual starters including non-finishers and disqualifications. Withdrawals and horses marked took no part are excluded.
+results_2025.csv,classified_count,integer,no,"Number of starters with a numeric official placing, including every horse in a dead heat. This count excludes disqualifications and non-finishers. It is not the denominator for Standardized Finish Position."
+results_2025.csv,win_market,string,no,"One final win market for the file set, tote or sp. Never a fallback from one to the other."
+results_2025.csv,prize_money,decimal,yes,Total advertised purse for this race in major units of prize_currency. No currency conversion or individual earnings. Sum only in races and within one currency.
+results_2025.csv,prize_currency,string,yes,ISO 4217 code of the original purse. Null if the amount is unavailable.
+results_2025.csv,prize_money_percentile,decimal,yes,"Relative purse from 0 to 100 within country, completed season and discipline. Ties use mean ranks. Calculated on all races with a known purse, once per race. Null without a purse or with fewer than two observations. Retrospective only."
+results_2025.csv,runner_id,string,no,Primary key of this start. Retained for corrections while the race and horse identities stay unchanged.
+results_2025.csv,saddlecloth_number,string,yes,Published runner number as text. May contain letters. It can differ from the starting stall.
+results_2025.csv,draw_number,integer,yes,"Allocated starting stall, numbered from one. Missing or inapplicable draws are null, never zero."
+results_2025.csv,horse_id,string,no,"Horse identifier. Use this for history, never join on spelling."
+results_2025.csv,horse_name,string,no,"Name at this start, without a country suffix."
+results_2025.csv,foaling_country_code,string,yes,"Country where the horse was foaled, using racing suffixes such as IRE, GB and FR. Independent of the racing jurisdiction. Null when unresolved."
+results_2025.csv,horse_display_name,string,no,"Name at this start followed by the foaling suffix in parentheses, e.g. Hestefranz (IRE). Falls back to the bare name when unknown. Join on horse_id."
+results_2025.csv,sex_at_start,string,yes,"Recorded racing classification at this start, male (entire), female or gelding. Uses the last applicable history record. Missing when the horse link or classification is unclear."
+results_2025.csv,sex_record_basis,string,yes,dated means the applicable record has a real effective date. baseline is an undated initial record and may not establish the precise date of a change. Null when the classification is unknown.
+results_2025.csv,jockey_id,string,yes,"Jockey identifier, the same in every season. Based on the published profile, or on the published name for riders without one."
+results_2025.csv,jockey_name,string,yes,Published jockey name for this start.
+results_2025.csv,trainer_id,string,yes,"Trainer or partnership identifier, the same in every season. Based on the published profile, or on the published name for trainers without one."
+results_2025.csv,trainer_name,string,yes,"Trainer as listed for this race, not the horse's current trainer."
+results_2025.csv,weight_carried_kg,decimal,yes,"Weight carried, including equipment, in kg. Pounds × 0.45359237 rounded to 3 decimals. Never horse body weight."
+results_2025.csv,finish_status,string,no,"finished, dnf, pulled_up, unseated, disqualified or fell. Only actual starters appear. No official placing is assigned to a non-finisher."
+results_2025.csv,finish_position,integer,yes,"Final official placing including adjudication. Dead heats share a rank, e.g. 1, 1, 3. Null for every other status."
+results_2025.csv,standardized_finish_position,decimal,yes,"Finish on a 1–10 scale, lower is better. For shared placings use the average rank occupied. Compute 1 + 9 × (average rank − 1) / (starter_count − 1). Rounded to six decimals. Null without an official placing or with fewer than two starters."
+results_2025.csv,final_win_odds_decimal,decimal,yes,"Final published win quote for the market in races.win_market, decimal scale, stake included. No live quotes. Not a settled payout. Missing remains null."
+results_2025.csv,margin_behind_lengths,decimal,yes,"Lengths behind the first horse across the line, 0 for that horse or a joint first. Only explicit quantities. See margin_description for small or unusual gaps. After an amended order the first horse across the line can be placed lower and still have 0. Null if the reference is unclear."
+results_2025.csv,margin_description,string,yes,"When the margin is non-numeric, nose, short_head, head, neck or many. No guessed fractions. Both margin fields can be null."
+results_2025.csv,finish_time_seconds,decimal,yes,"Individual elapsed seconds from the result, where clocked. Never estimated from a margin. A ruling can change position without changing the clock."
+results_2025.csv,birth_year,integer,yes,Recorded four-digit year of birth. Missing or unresolved identity and implausible years remain null. No birth date or estimated age.
+results_2025.csv,sex,string,yes,Recorded male or female based on consistent sex records in these starts. A gelding is male. Use runners.sex_at_start for the racing classification.
+races.csv,race_id,string,no,Primary key of one race. Join to runners.race_id.
+races.csv,country_code,string,no,"Two-letter jurisdiction code of the venue, not the horse's origin."
+races.csv,season,string,no,Text label for this release. YYYY or YYYY-YYYY for a season spanning two calendar years.
+races.csv,race_date,datetime,no,"Local race date in YYYY-MM-DD form, without a time zone conversion."
+races.csv,track_id,string,no,Persistent venue identifier.
+races.csv,track_name,string,no,Venue name for display.
+races.csv,race_day_id,string,no,Identifier of one track on one local date. Includes both cards if there are two at the same track that day. Count distinct values for track-days.
+races.csv,race_number,integer,no,Published race number at the meeting. Never use it as a primary key.
+races.csv,race_name,string,yes,Published race title. The same title can appear on different dates. Use race_id to join.
+races.csv,race_class,string,yes,Class or grade exactly as recorded locally. No cross-country equivalence is assumed.
+races.csv,race_discipline,string,no,Discipline. Always flat in this dataset.
+races.csv,distance_metres,integer,no,Published distance in metres.
+races.csv,distance_group_metres,integer,no,"Distance rounded to the nearest 50 metres, halfway up. 1607, 1608 and 1609 all group to 1600. 1625 groups to 1650. Use distance_metres for the published distance."
+races.csv,surface,string,no,"turf, dirt, all_weather or synthetic. Hong Kong AWT is labelled all_weather."
+races.csv,track_condition,string,yes,Original local condition label. No global ranking or regrouping.
+races.csv,starter_count,integer,no,Actual starters including non-finishers and disqualifications. Withdrawals and horses marked took no part are excluded.
+races.csv,classified_count,integer,no,"Number of starters with a numeric official placing, including every horse in a dead heat. This count excludes disqualifications and non-finishers. It is not the denominator for Standardized Finish Position."
+races.csv,win_market,string,no,"One final win market for the file set, tote or sp. Never a fallback from one to the other."
+races.csv,prize_money,decimal,yes,Total advertised purse for this race in major units of prize_currency. No currency conversion or individual earnings. Sum only in races and within one currency.
+races.csv,prize_currency,string,yes,ISO 4217 code of the original purse. Null if the amount is unavailable.
+races.csv,prize_money_percentile,decimal,yes,"Relative purse from 0 to 100 within country, completed season and discipline. Ties use mean ranks. Calculated on all races with a known purse, once per race. Null without a purse or with fewer than two observations. Retrospective only."
+runners.csv,runner_id,string,no,Primary key of this start. Retained for corrections while the race and horse identities stay unchanged.
+runners.csv,race_id,string,no,"Foreign key into races. One start per (race_id, horse_id)."
+runners.csv,saddlecloth_number,string,yes,Published runner number as text. May contain letters. It can differ from the starting stall.
+runners.csv,draw_number,integer,yes,"Allocated starting stall, numbered from one. Missing or inapplicable draws are null, never zero."
+runners.csv,horse_id,string,no,"Horse identifier. Use this for history, never join on spelling."
+runners.csv,horse_name,string,no,"Name at this start, without a country suffix."
+runners.csv,foaling_country_code,string,yes,"Country where the horse was foaled, using racing suffixes such as IRE, GB and FR. Independent of the racing jurisdiction. Null when unresolved."
+runners.csv,horse_display_name,string,no,"Name at this start followed by the foaling suffix in parentheses, e.g. Hestefranz (IRE). Falls back to the bare name when unknown. Join on horse_id."
+runners.csv,sex_at_start,string,yes,"Recorded racing classification at this start, male (entire), female or gelding. Uses the last applicable history record. Missing when the horse link or classification is unclear."
+runners.csv,sex_record_basis,string,yes,dated means the applicable record has a real effective date. baseline is an undated initial record and may not establish the precise date of a change. Null when the classification is unknown.
+runners.csv,jockey_id,string,yes,"Jockey identifier, the same in every season. Based on the published profile, or on the published name for riders without one."
+runners.csv,jockey_name,string,yes,Published jockey name for this start.
+runners.csv,trainer_id,string,yes,"Trainer or partnership identifier, the same in every season. Based on the published profile, or on the published name for trainers without one."
+runners.csv,trainer_name,string,yes,"Trainer as listed for this race, not the horse's current trainer."
+runners.csv,weight_carried_kg,decimal,yes,"Weight carried, including equipment, in kg. Pounds × 0.45359237 rounded to 3 decimals. Never horse body weight."
+runners.csv,finish_status,string,no,"finished, dnf, pulled_up, unseated, disqualified or fell. Only actual starters appear. No official placing is assigned to a non-finisher."
+runners.csv,finish_position,integer,yes,"Final official placing including adjudication. Dead heats share a rank, e.g. 1, 1, 3. Null for every other status."
+runners.csv,standardized_finish_position,decimal,yes,"Finish on a 1–10 scale, lower is better. For shared placings use the average rank occupied. Compute 1 + 9 × (average rank − 1) / (starter_count − 1). Rounded to six decimals. Null without an official placing or with fewer than two starters."
+runners.csv,final_win_odds_decimal,decimal,yes,"Final published win quote for the market in races.win_market, decimal scale, stake included. No live quotes. Not a settled payout. Missing remains null."
+runners.csv,margin_behind_lengths,decimal,yes,"Lengths behind the first horse across the line, 0 for that horse or a joint first. Only explicit quantities. See margin_description for small or unusual gaps. After an amended order the first horse across the line can be placed lower and still have 0. Null if the reference is unclear."
+runners.csv,margin_description,string,yes,"When the margin is non-numeric, nose, short_head, head, neck or many. No guessed fractions. Both margin fields can be null."
+runners.csv,finish_time_seconds,decimal,yes,"Individual elapsed seconds from the result, where clocked. Never estimated from a margin. A ruling can change position without changing the clock."
+horses.csv,horse_id,string,no,Unique horse key. Links one lookup row to all corresponding starts in runners.
+horses.csv,horse_name,string,no,Most recent non-empty horse label within the supplied races. Use runners for the name at a particular start. Names need not be unique.
+horses.csv,foaling_country_code,string,yes,Registered country of foaling using the racing suffix. IRE means Ireland. Unresolved or conflicting records remain null.
+horses.csv,horse_display_name,string,no,"Latest name in the supplied starts with the country of foaling, e.g. Hestefranz (IRE). The bare name is shown if unknown."
+horses.csv,birth_year,integer,yes,Recorded four-digit year of birth. Missing or unresolved identity and implausible years remain null. No birth date or estimated age.
+horses.csv,sex,string,yes,Recorded male or female based on consistent sex records in these starts. A gelding is male. Use runners.sex_at_start for the racing classification.
+jockeys.csv,jockey_id,string,no,Unique jockey key. Links one lookup row to all corresponding starts in runners.
+jockeys.csv,jockey_name,string,no,Most recent non-empty jockey label within the supplied races. Use runners for the name at a particular start. Names need not be unique.
+trainers.csv,trainer_id,string,no,Unique trainer key. Links one lookup row to all corresponding starts in runners.
+trainers.csv,trainer_name,string,no,Most recent non-empty trainer label within the supplied races. Use runners for the name at a particular start. Names need not be unique.
