@@ -27,8 +27,8 @@ results_2025.csv,horse_id,string,no,"Horse identifier. Use this for history, nev
 results_2025.csv,horse_name,string,no,"Name at this start, without a country suffix."
 results_2025.csv,foaling_country_code,string,yes,"Country where the horse was foaled, using racing suffixes such as IRE, GB and FR. Independent of the racing jurisdiction. Null when unresolved."
 results_2025.csv,horse_display_name,string,no,"Name at this start followed by the foaling suffix in parentheses, e.g. Hestefranz (IRE). Falls back to the bare name when unknown. Join on horse_id."
-results_2025.csv,sex_at_start,string,yes,"Recorded racing classification at this start, male (entire), female or gelding. Uses the last applicable history record. Missing when the horse link or classification is unclear."
-results_2025.csv,sex_record_basis,string,yes,dated means the applicable record has a real effective date. baseline is an undated initial record and may not establish the precise date of a change. Null when the classification is unknown.
+results_2025.csv,sex_at_start,string,yes,"Racing classification at this start, male (entire), female or gelding. Based on the official horse profile and dated records. Missing when it isn't known whether the horse had been gelded yet."
+results_2025.csv,sex_record_basis,string,yes,"dated means an official record with a date settles it: already a gelding by this start, or still entire after it. baseline comes from the horse's current profile, so a gelding may have been gelded later than this start. Null when the classification is unknown."
 results_2025.csv,jockey_id,string,yes,"Jockey identifier, the same in every season. Based on the published profile, or on the published name for riders without one."
 results_2025.csv,jockey_name,string,yes,Published jockey name for this start.
 results_2025.csv,trainer_id,string,yes,"Trainer or partnership identifier, the same in every season. Based on the published profile, or on the published name for trainers without one."
@@ -42,7 +42,7 @@ results_2025.csv,margin_behind_lengths,decimal,yes,"Lengths behind the first hor
 results_2025.csv,margin_description,string,yes,"When the margin is non-numeric, nose, short_head, head, neck or many. No guessed fractions. Both margin fields can be null."
 results_2025.csv,finish_time_seconds,decimal,yes,"Individual elapsed seconds from the result, where clocked. Never estimated from a margin. A ruling can change position without changing the clock."
 results_2025.csv,birth_year,integer,yes,Recorded four-digit year of birth. Missing or unresolved identity and implausible years remain null. No birth date or estimated age.
-results_2025.csv,sex,string,yes,Recorded male or female based on consistent sex records in these starts. A gelding is male. Use runners.sex_at_start for the racing classification.
+results_2025.csv,sex,string,yes,"Male or female, from the horse profile or its recorded starts. A gelding is male. Use runners.sex_at_start for the racing classification."
 races.csv,race_id,string,no,Primary key of one race. Join to runners.race_id.
 races.csv,country_code,string,no,"Two-letter jurisdiction code of the venue, not the horse's origin."
 races.csv,season,string,no,Text label for this release. YYYY or YYYY-YYYY for a season spanning two calendar years.
@@ -72,8 +72,8 @@ runners.csv,horse_id,string,no,"Horse identifier. Use this for history, never jo
 runners.csv,horse_name,string,no,"Name at this start, without a country suffix."
 runners.csv,foaling_country_code,string,yes,"Country where the horse was foaled, using racing suffixes such as IRE, GB and FR. Independent of the racing jurisdiction. Null when unresolved."
 runners.csv,horse_display_name,string,no,"Name at this start followed by the foaling suffix in parentheses, e.g. Hestefranz (IRE). Falls back to the bare name when unknown. Join on horse_id."
-runners.csv,sex_at_start,string,yes,"Recorded racing classification at this start, male (entire), female or gelding. Uses the last applicable history record. Missing when the horse link or classification is unclear."
-runners.csv,sex_record_basis,string,yes,dated means the applicable record has a real effective date. baseline is an undated initial record and may not establish the precise date of a change. Null when the classification is unknown.
+runners.csv,sex_at_start,string,yes,"Racing classification at this start, male (entire), female or gelding. Based on the official horse profile and dated records. Missing when it isn't known whether the horse had been gelded yet."
+runners.csv,sex_record_basis,string,yes,"dated means an official record with a date settles it: already a gelding by this start, or still entire after it. baseline comes from the horse's current profile, so a gelding may have been gelded later than this start. Null when the classification is unknown."
 runners.csv,jockey_id,string,yes,"Jockey identifier, the same in every season. Based on the published profile, or on the published name for riders without one."
 runners.csv,jockey_name,string,yes,Published jockey name for this start.
 runners.csv,trainer_id,string,yes,"Trainer or partnership identifier, the same in every season. Based on the published profile, or on the published name for trainers without one."
@@ -91,7 +91,7 @@ horses.csv,horse_name,string,no,Most recent non-empty horse label within the sup
 horses.csv,foaling_country_code,string,yes,Registered country of foaling using the racing suffix. IRE means Ireland. Unresolved or conflicting records remain null.
 horses.csv,horse_display_name,string,no,"Latest name in the supplied starts with the country of foaling, e.g. Hestefranz (IRE). The bare name is shown if unknown."
 horses.csv,birth_year,integer,yes,Recorded four-digit year of birth. Missing or unresolved identity and implausible years remain null. No birth date or estimated age.
-horses.csv,sex,string,yes,Recorded male or female based on consistent sex records in these starts. A gelding is male. Use runners.sex_at_start for the racing classification.
+horses.csv,sex,string,yes,"Male or female, from the horse profile or its recorded starts. A gelding is male. Use runners.sex_at_start for the racing classification."
 jockeys.csv,jockey_id,string,no,Unique jockey key. Links one lookup row to all corresponding starts in runners.
 jockeys.csv,jockey_name,string,no,Most recent non-empty jockey label within the supplied races. Use runners for the name at a particular start. Names need not be unique.
 trainers.csv,trainer_id,string,no,Unique trainer key. Links one lookup row to all corresponding starts in runners.

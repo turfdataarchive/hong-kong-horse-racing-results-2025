@@ -55,12 +55,17 @@ The five separate tables have the same records as the joined file, and you can l
 - `prize_money` belongs to the race, so sum it in `races.csv` and you won't count it once per runner.
 - `prize_money_percentile` is calculated over the whole racing season, which runs from September to July.
 - Jockeys and trainers without a published profile, mostly retired or visiting, are identified by their published name.
+- `sex_at_start` tells you if a horse was a gelding on the day. Where `sex_record_basis` says `baseline`, I only have the horse's current profile to go by, so it may have been gelded a little later.
 - Withdrawn horses and void races are not included.
 - In two Happy Valley races, 2 April race 4 and 7 May race 6, a well-backed horse was marked as taking no part and is left out. The odds of the remaining runners do not add up as usual there.
 - Sha Tin race 8 on 15 November was declared void, so that race number is missing.
 - The Happy Valley meeting on 24 September was cancelled because of a typhoon, and Sha Tin on 21 September stopped after eight races.
 - Some values are blank: finishing position (did not finish or disqualified) for 24 starts, finish time for 23 starts, margin for 24 starts.
 - I've checked the race days against the official Hong Kong fixture list, but if you find an error, please write to support@turfdataarchive.com.
+
+## Changes
+
+- December 2026: I've corrected `sex_at_start` for 618 starts. Most of them were geldings that I had listed as entire males. `sex_record_basis` now says `dated` for most starts, because I've checked them against dated records. No results, prices or IDs have changed, but if you downloaded the files before this, please get them again.
 
 ## Want more years?
 
