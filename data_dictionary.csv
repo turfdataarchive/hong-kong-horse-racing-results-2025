@@ -1,7 +1,7 @@
 file,column,type,can_be_blank,description
 results_2025.csv,race_id,string,no,Primary key of one race. Join to runners.race_id.
 results_2025.csv,country_code,string,no,"Two-letter jurisdiction code of the venue, not the horse's origin."
-results_2025.csv,season,string,no,Text label for this release. YYYY or YYYY-YYYY for a season spanning two calendar years.
+results_2025.csv,season,string,no,"Racing season the race belongs to, written YYYY-YYYY. The Hong Kong season runs from September to July, so one calendar year holds the end of one season and the start of the next."
 results_2025.csv,race_date,datetime,no,"Local race date in YYYY-MM-DD form, without a time zone conversion."
 results_2025.csv,track_id,string,no,Persistent venue identifier.
 results_2025.csv,track_name,string,no,Venue name for display.
@@ -33,10 +33,10 @@ results_2025.csv,jockey_id,string,yes,"Jockey identifier, the same in every seas
 results_2025.csv,jockey_name,string,yes,Published jockey name for this start.
 results_2025.csv,trainer_id,string,yes,"Trainer or partnership identifier, the same in every season. Based on the published profile, or on the published name for trainers without one."
 results_2025.csv,trainer_name,string,yes,"Trainer as listed for this race, not the horse's current trainer."
-results_2025.csv,weight_carried_kg,decimal,yes,"Weight carried, including equipment, in kg. Pounds × 0.45359237 rounded to 3 decimals. Never horse body weight."
+results_2025.csv,weight_carried_kg,decimal,yes,"Weight carried, including equipment, in kg. Pounds * 0.45359237 rounded to 3 decimals. Never horse body weight."
 results_2025.csv,finish_status,string,no,"finished, dnf, pulled_up, unseated, disqualified or fell. Only actual starters appear. No official placing is assigned to a non-finisher."
 results_2025.csv,finish_position,integer,yes,"Final official placing including adjudication. Dead heats share a rank, e.g. 1, 1, 3. Null for every other status."
-results_2025.csv,standardized_finish_position,decimal,yes,"Finish on a 1–10 scale, lower is better. For shared placings use the average rank occupied. Compute 1 + 9 × (average rank − 1) / (starter_count − 1). Rounded to six decimals. Null without an official placing or with fewer than two starters."
+results_2025.csv,standardized_finish_position,decimal,yes,"Finish on a 1 to 10 scale, lower is better. For shared placings use the average rank occupied. Compute 1 + 9 * (average rank - 1) / (starter_count - 1). Rounded to six decimals. Null without an official placing or with fewer than two starters."
 results_2025.csv,final_win_odds_decimal,decimal,yes,"Final published win quote for the market in races.win_market, decimal scale, stake included. No live quotes. Not a settled payout. Missing remains null."
 results_2025.csv,margin_behind_lengths,decimal,yes,"Lengths behind the first horse across the line, 0 for that horse or a joint first. Only explicit quantities. See margin_description for small or unusual gaps. After an amended order the first horse across the line can be placed lower and still have 0. Null if the reference is unclear."
 results_2025.csv,margin_description,string,yes,"When the margin is non-numeric, nose, short_head, head, neck or many. No guessed fractions. Both margin fields can be null."
@@ -45,7 +45,7 @@ results_2025.csv,birth_year,integer,yes,Recorded four-digit year of birth. Missi
 results_2025.csv,sex,string,yes,"Male or female, from the horse profile or its recorded starts. A gelding is male. Use runners.sex_at_start for the racing classification."
 races.csv,race_id,string,no,Primary key of one race. Join to runners.race_id.
 races.csv,country_code,string,no,"Two-letter jurisdiction code of the venue, not the horse's origin."
-races.csv,season,string,no,Text label for this release. YYYY or YYYY-YYYY for a season spanning two calendar years.
+races.csv,season,string,no,"Racing season the race belongs to, written YYYY-YYYY. The Hong Kong season runs from September to July, so one calendar year holds the end of one season and the start of the next."
 races.csv,race_date,datetime,no,"Local race date in YYYY-MM-DD form, without a time zone conversion."
 races.csv,track_id,string,no,Persistent venue identifier.
 races.csv,track_name,string,no,Venue name for display.
@@ -78,10 +78,10 @@ runners.csv,jockey_id,string,yes,"Jockey identifier, the same in every season. B
 runners.csv,jockey_name,string,yes,Published jockey name for this start.
 runners.csv,trainer_id,string,yes,"Trainer or partnership identifier, the same in every season. Based on the published profile, or on the published name for trainers without one."
 runners.csv,trainer_name,string,yes,"Trainer as listed for this race, not the horse's current trainer."
-runners.csv,weight_carried_kg,decimal,yes,"Weight carried, including equipment, in kg. Pounds × 0.45359237 rounded to 3 decimals. Never horse body weight."
+runners.csv,weight_carried_kg,decimal,yes,"Weight carried, including equipment, in kg. Pounds * 0.45359237 rounded to 3 decimals. Never horse body weight."
 runners.csv,finish_status,string,no,"finished, dnf, pulled_up, unseated, disqualified or fell. Only actual starters appear. No official placing is assigned to a non-finisher."
 runners.csv,finish_position,integer,yes,"Final official placing including adjudication. Dead heats share a rank, e.g. 1, 1, 3. Null for every other status."
-runners.csv,standardized_finish_position,decimal,yes,"Finish on a 1–10 scale, lower is better. For shared placings use the average rank occupied. Compute 1 + 9 × (average rank − 1) / (starter_count − 1). Rounded to six decimals. Null without an official placing or with fewer than two starters."
+runners.csv,standardized_finish_position,decimal,yes,"Finish on a 1 to 10 scale, lower is better. For shared placings use the average rank occupied. Compute 1 + 9 * (average rank - 1) / (starter_count - 1). Rounded to six decimals. Null without an official placing or with fewer than two starters."
 runners.csv,final_win_odds_decimal,decimal,yes,"Final published win quote for the market in races.win_market, decimal scale, stake included. No live quotes. Not a settled payout. Missing remains null."
 runners.csv,margin_behind_lengths,decimal,yes,"Lengths behind the first horse across the line, 0 for that horse or a joint first. Only explicit quantities. See margin_description for small or unusual gaps. After an amended order the first horse across the line can be placed lower and still have 0. Null if the reference is unclear."
 runners.csv,margin_description,string,yes,"When the margin is non-numeric, nose, short_head, head, neck or many. No guessed fractions. Both margin fields can be null."
